@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 03 déc. 2026 à 01:18
+-- Généré le : sam. 26 déc. 2026 à 20:52
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -73,7 +73,30 @@ INSERT INTO `incidents` (`id`, `entreprise_id`, `titre`, `description`, `gravite
 (7, 2, 'Accès non autorisé', 'Une tentative de connexion suspecte a été détectée.', 'Élevée', 'En cours', '2026-11-26'),
 (8, 3, 'Fuite de données médicales', 'Des informations médicales ont été exposées.', 'Critique', 'Non résolu', '2026-11-27'),
 (9, 3, 'Panne du serveur', 'Le serveur principal est devenu indisponible.', 'Moyenne', 'Résolu', '2026-11-28'),
-(10, 3, 'Tentative de piratage', 'Plusieurs tentatives de connexion suspectes ont été détectées.', 'Élevée', 'En cours', '2026-11-29');
+(10, 3, 'Tentative de piratage', 'Plusieurs tentatives de connexion suspectes ont été détectées.', 'Critique', 'En cours', '2026-11-29');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `utilisateurs`
+--
+
+CREATE TABLE `utilisateurs` (
+  `id` int(11) NOT NULL,
+  `nom` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `mot_de_passe` varchar(255) NOT NULL,
+  `role` enum('admin','utilisateur') NOT NULL DEFAULT 'utilisateur',
+  `date_creation` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `utilisateurs`
+--
+
+INSERT INTO `utilisateurs` (`id`, `nom`, `email`, `mot_de_passe`, `role`, `date_creation`) VALUES
+(1, 'Administrateur', 'admin@cybersafe.ma', '$2y$10$fIGbUx7IRKmoSWdNV/uiJeCIgNzghUaqd11H72Czvk22epIBuKisi', 'admin', '2026-12-09 17:05:33'),
+(2, 'Test Utilisateur', 'test@cybersafe.ma', '$2y$10$sfro5fjTZB7Cckfajxnnve/WqTs2r6/m3a7OhxuBa/KRqnaTku/Z.', 'utilisateur', '2026-12-16 15:22:50');
 
 --
 -- Index pour les tables déchargées
@@ -94,6 +117,13 @@ ALTER TABLE `incidents`
   ADD KEY `fk_incident_entreprise` (`entreprise_id`);
 
 --
+-- Index pour la table `utilisateurs`
+--
+ALTER TABLE `utilisateurs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
 -- AUTO_INCREMENT pour les tables déchargées
 --
 
@@ -107,7 +137,13 @@ ALTER TABLE `entreprises`
 -- AUTO_INCREMENT pour la table `incidents`
 --
 ALTER TABLE `incidents`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT pour la table `utilisateurs`
+--
+ALTER TABLE `utilisateurs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Contraintes pour les tables déchargées
