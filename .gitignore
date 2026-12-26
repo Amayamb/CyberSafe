@@ -1,0 +1,12 @@
+# Fichiers temporaires
+*.log
+*.tmp
+# Configuration locale et secrets
+.env
+config.local.php
+# Fichiers système
+.DS_Store
+Thumbs.db
+# Éditeurs de code
+.vscode/
+.idea/
